@@ -41,13 +41,12 @@ const RECHARGES: Record<string, string> = {
 // The levels that have spells, from 0 (cantrips).
 const levels = [...new Set(spells.map((spell) => spell.data.level))].sort((a, b) => a - b);
 
+// Spell slot costs ("2") are left out: the level tag shows the same number.
 const isSlot = (cost: string) => /^\d+$/.test(cost);
 
-// What the cost icons don't say: the level of a spell cast without a slot, cantrips included.
+// Concentration and recharge, after the costs and the level.
 function tags(spell: Spell): string[] {
-  const level = spell.costs.some(isSlot) ? undefined : `Niveau ${spell.level}`;
   return [
-    level,
     spell.concentration ? "Concentration" : undefined,
     spell.recharge ? (RECHARGES[spell.recharge.toLowerCase()] ?? spell.recharge) : undefined,
   ].filter((tag): tag is string => Boolean(tag));
@@ -105,7 +104,15 @@ function tags(spell: Spell): string[] {
                 )}
               </header>
               <ul class="spell-tags">
-                {spell.costs.map((cost) => <li><CostIcon cost={cost} /></li>)}
+                {spell.costs
+                  .filter((cost) => !isSlot(cost))
+                  .map((cost) => <li><CostIcon cost={cost} /></li>)}
+                <li>
+                  {/* The square isn't hidden: its number completes "Niveau" for screen readers. */}
+                  <span class="cost">
+                    Niveau <span class="cost-icon cost-icon--slot">{spell.level}</span>
+                  </span>
+                </li>
                 {tags(spell).map((tag) => <li>{tag}</li>)}
               </ul>
               {(spell.damages || spell.save) && (

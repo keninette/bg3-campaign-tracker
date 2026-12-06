@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import SearchBar from "./SearchBar.astro";
 import CostIcon from "./CostIcon.astro";
 import DamageText from "./DamageText.astro";
@@ -8,8 +8,6 @@ import "@fortawesome/fontawesome-free/css/solid.min.css";
 import "../styles/spells.css";
 import { homeUrl } from "../lib/sessions";
 import { normalize } from "../lib/normalize";
-
-type Spell = CollectionEntry<"spells">["data"];
 
 const spells = (await getCollection("spells")).sort((a, b) =>
   a.data.name.localeCompare(b.data.name, "fr", { sensitivity: "base" }),
@@ -44,13 +42,8 @@ const levels = [...new Set(spells.map((spell) => spell.data.level))].sort((a, b)
 // Spell slot costs ("2") are left out: the level tag shows the same number.
 const isSlot = (cost: string) => /^\d+$/.test(cost);
 
-// Concentration and recharge, after the costs and the level.
-function tags(spell: Spell): string[] {
-  return [
-    spell.concentration ? "Concentration" : undefined,
-    spell.recharge ? (RECHARGES[spell.recharge.toLowerCase()] ?? spell.recharge) : undefined,
-  ].filter((tag): tag is string => Boolean(tag));
-}
+// "Per turn" -> "Une fois par tour"
+const formatRecharge = (recharge: string) => RECHARGES[recharge.toLowerCase()] ?? recharge;
 ---
 <section class="spell-index">
   <SearchBar id="spell-search" label="Rechercher un sort" placeholder="Rechercher un sort…">
@@ -113,7 +106,15 @@ function tags(spell: Spell): string[] {
                     Niveau <span class="cost-icon cost-icon--slot">{spell.level}</span>
                   </span>
                 </li>
-                {tags(spell).map((tag) => <li>{tag}</li>)}
+                {spell.concentration && <li>Concentration</li>}
+                {spell.recharge && (
+                  <li>
+                    <span class="cost">
+                      <i class="recharge-icon fa-solid fa-recycle" aria-hidden="true"></i>
+                      {formatRecharge(spell.recharge)}
+                    </span>
+                  </li>
+                )}
               </ul>
               {(spell.damages || spell.save) && (
                 <dl class="spell-stats">

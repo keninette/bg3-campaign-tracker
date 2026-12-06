@@ -318,6 +318,11 @@
   margin: 0;
 }
 
+.recharge-icon {
+  color: #79552f;
+  font-size: 0.95em;
+}
+
 .save-icon {
   margin-right: 0.2rem;
   color: #79552f;

@@ -8,11 +8,15 @@
   display: block;
   margin: -0.75rem 0 2rem;
   padding: 0.75rem 0 0.5rem;
+}
+
+.search-bar-field {
+  position: relative;
   color: #987342;
   transition: color 0.2s;
 }
 
-.search-bar:focus-within {
+.search-bar-field:focus-within {
   color: #79552f;
 }
 

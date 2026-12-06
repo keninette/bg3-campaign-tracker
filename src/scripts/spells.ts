@@ -4,6 +4,7 @@ import { find, fold, highlight, snippet } from "../lib/search-text";
 const search = document.querySelector<HTMLInputElement>("#spell-search");
 const empty = document.querySelector<HTMLElement>("#spell-empty");
 const groups = document.querySelectorAll<HTMLElement>("[data-group]");
+const levelButtons = document.querySelectorAll<HTMLButtonElement>(".spell-level");
 
 const spells = [...document.querySelectorAll<HTMLElement>("[data-entry]")].map((spell) => {
   const name = spell.querySelector<HTMLElement>("[data-name]")!;
@@ -11,6 +12,7 @@ const spells = [...document.querySelectorAll<HTMLElement>("[data-entry]")].map((
   const nameEn = spell.querySelector<HTMLElement>("[data-name-en]");
   return {
     spell,
+    level: spell.dataset.level,
     name,
     nameText: fold(name.textContent ?? ""),
     nameEn,
@@ -22,17 +24,23 @@ const spells = [...document.querySelectorAll<HTMLElement>("[data-entry]")].map((
 
 function filter() {
   const query = normalize(search?.value.trim() ?? "");
-  for (const { spell, name, nameText, nameEn, nameEnText, excerpt, description } of spells) {
+  // The levels turned on; none means every level.
+  const levels = new Set(
+    [...levelButtons]
+      .filter((button) => button.getAttribute("aria-pressed") === "true")
+      .map((button) => button.dataset.level),
+  );
+  for (const { spell, level, name, nameText, nameEn, nameEnText, excerpt, description } of spells) {
     const inName = query ? find(nameText, query) : null;
     const inNameEn = query && nameEn ? find(nameEnText, query) : null;
     const inDescription = query && !inName && !inNameEn ? find(description, query) : null;
-    spell.hidden = Boolean(query) && !inName && !inNameEn && !inDescription;
+    const levelShown = levels.size === 0 || levels.has(level);
+    spell.hidden = !levelShown || (Boolean(query) && !inName && !inNameEn && !inDescription);
 
     name.replaceChildren(...highlight(nameText.text, inName));
     nameEn?.replaceChildren(...highlight(nameEnText.text, inNameEn));
 
-    // The excerpt says why a closed spell matched when its french name doesn't; CSS hides it
-    // once the spell is open.
+    // The excerpt, under the name, says why a spell matched when its french name doesn't.
     const why = inName
       ? []
       : inNameEn
@@ -55,3 +63,13 @@ function filter() {
 }
 
 search?.addEventListener("input", filter);
+
+levelButtons.forEach((button) =>
+  button.addEventListener("click", () => {
+    const pressed = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!pressed));
+    filter();
+    // Lets the search bar bring the results back under it.
+    button.dispatchEvent(new Event("filter-change", { bubbles: true }));
+  }),
+);

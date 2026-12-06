@@ -27,6 +27,9 @@
   min-height: 100%;
   padding: 5rem;
   overflow: hidden;
+  /* Clips like hidden, but without becoming a scroll container, so sticky elements
+     such as the search bar stick to .book-page while it scrolls. */
+  overflow: clip;
   background:
     radial-gradient(ellipse at 12% 18%, #9d79411c 0, transparent 24%),
     radial-gradient(ellipse at 88% 78%, #8057281c 0, transparent 28%),

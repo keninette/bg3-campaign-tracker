@@ -1,7 +1,13 @@
+/* Stays at the top of the book page while the list scrolls under it. Its padding keeps it
+   off the page's edge once stuck; the negative margin keeps its place in the page. No
+   background, so the parchment doesn't change: search-bar.ts fades out what scrolls under it. */
 .search-bar {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: block;
-  margin: 0 0 2rem;
+  margin: -0.75rem 0 2rem;
+  padding: 0.75rem 0 0.5rem;
   color: #987342;
   transition: color 0.2s;
 }

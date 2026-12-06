@@ -1,8 +1,8 @@
 ---
-// What casting a spell costs, its icon then its name. The shapes are the game's
-// (and the kbj-la-meujie-v2 combat tracker's): a green circle for an action, an
-// orange triangle for a bonus action, a purple diamond for a reaction, and a
-// blue square with its level for a spell slot.
+// What casting a spell costs. The shapes are the game's (and the kbj-la-meujie-v2
+// combat tracker's): a green circle for an action, an orange triangle for a bonus
+// action, a purple diamond for a reaction, each before its name; and for a spell
+// slot, "Sort de niveau" followed by a blue square with the level.
 interface Props {
   // "action", "bonus", "reaction", or a spell slot level such as "2".
   cost: string;
@@ -17,11 +17,20 @@ const LABELS: Record<string, string> = {
 };
 
 const isSlot = /^\d+$/.test(cost);
-const label = isSlot ? `Emplacement de sort de niveau ${cost}` : (LABELS[cost] ?? cost);
 ---
 <span class="cost">
-  <span class:list={["cost-icon", `cost-icon--${isSlot ? "slot" : cost}`]} aria-hidden="true">
-    {isSlot && cost}
-  </span>
-  {label}
+  {
+    isSlot ? (
+      <>
+        Sort de niveau{" "}
+        {/* Not hidden: its level completes the label for screen readers. */}
+        <span class="cost-icon cost-icon--slot">{cost}</span>
+      </>
+    ) : (
+      <>
+        <span class:list={["cost-icon", `cost-icon--${cost}`]} aria-hidden="true" />
+        {LABELS[cost] ?? cost}
+      </>
+    )
+  }
 </span>

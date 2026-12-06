@@ -1,11 +1,12 @@
 // Shows the clear button while there is text, and clears on click or Escape.
-// Clearing fires an `input` event, so the page reacts to it like to typing.
+// Clearing fires an `input` event, so the page reacts to it like to typing. Filters in
+// the bar's slot send a `filter-change` event instead.
 // The bar is sticky (search-bar.css) and transparent, so the parchment stays the same:
 // what scrolls under it fades out instead of being covered.
 class SearchBar extends HTMLElement {
   connectedCallback() {
     const input = this.querySelector("input")!;
-    const clear = this.querySelector("button")!;
+    const clear = this.querySelector<HTMLButtonElement>(".search-bar-clear")!;
     const page = this.closest<HTMLElement>(".book-page");
     const list = this.parentElement;
 
@@ -51,6 +52,8 @@ class SearchBar extends HTMLElement {
 
     input.addEventListener("input", update);
     input.addEventListener("input", showResults);
+    // Sent by the page when a filter in the bar's slot changes, e.g. a spell level.
+    this.addEventListener("filter-change", showResults);
     clear.addEventListener("click", reset);
     // Escape clears in every browser, not only those with a native search field.
     input.addEventListener("keydown", (event) => {

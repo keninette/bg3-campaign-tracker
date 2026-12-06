@@ -38,16 +38,14 @@ const RECHARGES: Record<string, string> = {
   "short rest": "Repos court",
 };
 
+// The levels that have spells, from 0 (cantrips).
+const levels = [...new Set(spells.map((spell) => spell.data.level))].sort((a, b) => a - b);
+
 const isSlot = (cost: string) => /^\d+$/.test(cost);
 
-// What the cost icons don't say: a cantrip, or the level of a spell cast without a slot.
+// What the cost icons don't say: the level of a spell cast without a slot, cantrips included.
 function tags(spell: Spell): string[] {
-  const level =
-    spell.level === 0
-      ? "Tour de magie"
-      : spell.costs.some(isSlot)
-        ? undefined
-        : `Niveau ${spell.level}`;
+  const level = spell.costs.some(isSlot) ? undefined : `Niveau ${spell.level}`;
   return [
     level,
     spell.concentration ? "Concentration" : undefined,
@@ -56,15 +54,32 @@ function tags(spell: Spell): string[] {
 }
 ---
 <section class="spell-index">
-  <SearchBar id="spell-search" label="Rechercher un sort" placeholder="Rechercher un sort…" />
+  <SearchBar id="spell-search" label="Rechercher un sort" placeholder="Rechercher un sort…">
+    {/* Several levels can be on at once; none means every level. */}
+    <div class="spell-levels" role="group" aria-label="Filtrer par niveau">
+      {
+        levels.map((level) => (
+          <button
+            type="button"
+            class="spell-level"
+            data-level={level}
+            aria-pressed="false"
+          >
+            Niveau {level}
+          </button>
+        ))
+      }
+    </div>
+  </SearchBar>
 
   {
     [...groups].map(([letter, items]) => (
       <section class="spell-group" data-group>
         <h2 class="spell-letter">{letter}</h2>
-        {items.map(({ data: spell }) => (
-          <details class="spell" data-entry>
-            <summary>
+        {items.map(({ id, data: spell }) => (
+          <div class="spell" data-entry data-level={spell.level}>
+            {/* Hover shows the details on a computer, a tap on a phone: see spell-tooltip.ts */}
+            <button type="button" class="spell-trigger" popovertarget={`spell-${id}`}>
               {spell.iconUrl ? (
                 <img
                   class="spell-icon"
@@ -81,13 +96,14 @@ function tags(spell: Spell): string[] {
               )}
               <span class="spell-name" data-name>{spell.name}</span>
               <span class="spell-snippet" hidden />
-            </summary>
-            <div class="spell-details">
-              {spell.nameEn !== spell.name && (
-                <p class="spell-original">
-                  Nom original : <span lang="en" data-name-en>{spell.nameEn}</span>
-                </p>
-              )}
+            </button>
+            <div class="spell-tooltip" id={`spell-${id}`} popover>
+              <header class="spell-tooltip-header">
+                <p class="spell-tooltip-name">{spell.name}</p>
+                {spell.nameEn !== spell.name && (
+                  <p class="spell-tooltip-name-en" lang="en" data-name-en>{spell.nameEn}</p>
+                )}
+              </header>
               <ul class="spell-tags">
                 {spell.costs.map((cost) => <li><CostIcon cost={cost} /></li>)}
                 {tags(spell).map((tag) => <li>{tag}</li>)}
@@ -125,7 +141,7 @@ function tags(spell: Spell): string[] {
                 </a>
               )}
             </div>
-          </details>
+          </div>
         ))}
       </section>
     ))
@@ -142,4 +158,5 @@ function tags(spell: Spell): string[] {
 
 <script>
   import "../scripts/spells";
+  import "../scripts/spell-tooltip";
 </script>

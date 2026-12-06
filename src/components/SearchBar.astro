@@ -13,18 +13,22 @@ interface Props {
 const { id, label, placeholder = "Rechercher…" } = Astro.props;
 ---
 <search-bar class="search-bar">
-  <i class="search-bar-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-  <input
-    class="search-bar-input"
-    id={id}
-    type="search"
-    placeholder={placeholder}
-    aria-label={label}
-    autocomplete="off"
-  />
-  <button class="search-bar-clear" type="button" aria-label="Effacer la recherche" hidden>
-    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-  </button>
+  <div class="search-bar-field">
+    <i class="search-bar-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input
+      class="search-bar-input"
+      id={id}
+      type="search"
+      placeholder={placeholder}
+      aria-label={label}
+      autocomplete="off"
+    />
+    <button class="search-bar-clear" type="button" aria-label="Effacer la recherche" hidden>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <!-- More filters, which stick to the top of the page with the field -->
+  <slot />
 </search-bar>
 
 <script>

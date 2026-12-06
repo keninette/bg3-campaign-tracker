@@ -11,6 +11,40 @@
   display: none !important;
 }
 
+/* Level filter, in the sticky search bar */
+.spell-levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+}
+
+/* Same rectangles as the tags in the tooltip, a bit taller to tap them on a phone */
+.spell-level {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #98734280;
+  background: #98734226;
+  color: #67492d;
+  font: inherit;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.spell-level:hover,
+.spell-level:focus-visible {
+  border-color: #79552f;
+  outline: none;
+}
+
+.spell-level[aria-pressed="true"] {
+  border-color: #79552f;
+  background: #79552f;
+  color: #f0e3c3;
+}
+
 .spell-group + .spell-group {
   margin-top: 1.6rem;
 }
@@ -28,40 +62,34 @@
 }
 
 .spell {
-  --chevron: 0.8rem;
   --icon: 2.5rem;
   --gap: 0.65rem;
-  /* Where the names start, to line up the excerpt and the details with them */
-  --text-start: calc(var(--chevron) + var(--icon) + 2 * var(--gap));
+  /* Where the name starts, to line up the excerpt with it */
+  --text-start: calc(var(--icon) + var(--gap));
 }
 
-/* The whole row is the tap target: chevron, icon, names, then the excerpt on its own line. */
-.spell summary {
+/* The spell's icon and name, opening its tooltip: the whole row is the tap target. */
+.spell-trigger {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--gap);
+  width: 100%;
   padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  list-style: none;
 }
 
-.spell summary::-webkit-details-marker {
-  display: none;
-}
-
-.spell summary::before {
-  flex: none;
-  width: var(--chevron);
-  color: #987342;
-  font-size: 0.7em;
-  text-align: center;
-  content: "▶";
-  transition: transform 0.2s;
-}
-
-.spell[open] summary::before {
-  transform: rotate(90deg);
+/* With a mouse, only the name opens it, not the empty end of the row. */
+@media (hover: hover) and (pointer: fine) {
+  .spell-trigger {
+    width: fit-content;
+    max-width: 100%;
+  }
 }
 
 .spell-icon {
@@ -75,12 +103,7 @@
   object-fit: cover;
 }
 
-.spell summary:hover .spell-name,
-.spell summary:focus-visible .spell-name {
-  text-decoration: underline;
-}
-
-.spell summary:focus-visible {
+.spell-trigger:focus-visible {
   outline: 1px dotted #79552f;
   outline-offset: 2px;
 }
@@ -134,13 +157,21 @@
   gap: 0.35rem;
 }
 
-.spell-original {
-  margin: 0.1rem 0 0.4rem;
-  color: #67492d;
-  font-size: 0.9em;
+.spell-tooltip-header {
+  margin-bottom: 0.5rem;
 }
 
-.spell-original span {
+.spell-tooltip-name {
+  margin: 0;
+  color: #764726;
+  font-size: 1.15em;
+  line-height: 1.3;
+}
+
+.spell-tooltip-name-en {
+  margin: 0.1rem 0 0;
+  color: #67492d;
+  font-size: 0.85em;
   font-style: italic;
 }
 
@@ -217,23 +248,32 @@
   line-height: 1.5;
 }
 
-/* Once open, the full description is there. */
-.spell[open] .spell-snippet {
-  display: none;
-}
-
 .spell-index mark {
   padding: 0 0.1em;
   background: #d9b46a80;
   color: inherit;
 }
 
-.spell-details {
-  margin: 0 0 1rem calc(var(--text-start) - 0.8rem - 2px);
-  padding-left: 0.8rem;
-  border-left: 2px solid #98734240;
-  font-size: 0.92em;
+/* The spell's details. A popover, so it shows above the whole page; spell-tooltip.ts
+   places it next to the name. */
+.spell-tooltip {
+  inset: auto;
+  width: min(24rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1rem);
+  margin: 0;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+  border: 1px solid #98734280;
+  border-radius: 4px;
+  background: #f4e6c8;
+  box-shadow: 0 0.5rem 1.5rem #100b0766;
+  color: #382719;
+  font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.spell-tooltip > :last-child {
+  margin-bottom: 0;
 }
 
 .spell-tags {
@@ -305,14 +345,12 @@
 }
 
 @media (max-width: 600px) {
+  .spell-levels {
+    gap: 0.3rem;
+  }
+
   .spell {
     --icon: 2.25rem;
     --gap: 0.5rem;
-  }
-
-  /* Narrow screens: the details take the full width under the chevron. */
-  .spell-details {
-    margin-left: 0.2rem;
-    padding-left: 0.7rem;
   }
 }

@@ -1,0 +1,2425 @@
+[
+  {
+    "id": "misty-step",
+    "name": "Foulée brumeuse",
+    "nameEn": "Misty Step",
+    "level": 2,
+    "costs": [
+      "bonus",
+      "2"
+    ],
+    "description": "Entouré d'une brume argentée, vous vous téléportez vers un emplacement inoccupé que vous voyez.",
+    "iconUrl": "https://bg3.wiki/w/images/3/36/Misty_Step_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Misty_Step"
+  },
+  {
+    "id": "ensnaring-strike-ranged",
+    "name": "Frappe piégeuse (à distance)",
+    "nameEn": "Ensnaring Strike (Ranged)",
+    "level": 1,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "1d6",
+        "type": "piercing"
+      }
+    ],
+    "save": "STR",
+    "concentration": true,
+    "description": "Votre attaque fait surgir des ronces qui peuvent entraver votre cible.",
+    "iconUrl": "https://bg3.wiki/w/images/c/c3/Ensnaring_Strike_Ranged_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Ensnaring_Strike_(Ranged)"
+  },
+  {
+    "id": "sacred-flame",
+    "name": "Flamme sacrée",
+    "nameEn": "Sacred Flame",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "D8Cantrip",
+        "type": "radiant"
+      }
+    ],
+    "save": "DEX",
+    "description": "Engloutit une cible dans un rayonnement semblable à une flamme.",
+    "iconUrl": "https://bg3.wiki/w/images/9/9c/Sacred_Flame_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Sacred_Flame"
+  },
+  {
+    "id": "fire-bolt",
+    "name": "Trait de feu",
+    "nameEn": "Fire Bolt",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d10",
+        "type": "fire"
+      }
+    ],
+    "description": "Projette une particule de feu.",
+    "iconUrl": "https://bg3.wiki/w/images/5/53/Fire_Bolt_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Fire_Bolt"
+  },
+  {
+    "id": "ray-of-frost",
+    "name": "Rayon de givre",
+    "nameEn": "Ray of Frost",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d8",
+        "type": "cold"
+      }
+    ],
+    "description": "Réduit la vitesse de déplacement de la cible de 3 m.",
+    "iconUrl": "https://bg3.wiki/w/images/f/fa/Ray_of_Frost_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Ray_of_Frost"
+  },
+  {
+    "id": "cure-wounds",
+    "name": "Soins",
+    "nameEn": "Cure Wounds",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d8+spellmod",
+        "type": "healing"
+      }
+    ],
+    "description": "Soignez une créature que vous pouvez toucher.",
+    "iconUrl": "https://bg3.wiki/w/images/8/85/Cure_Wounds_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Cure_Wounds"
+  },
+  {
+    "id": "ice-knife",
+    "name": "Couteau de glace",
+    "nameEn": "Ice Knife",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      {
+        "dice": "2d6",
+        "type": "cold"
+      }
+    ],
+    "save": "DEX",
+    "description": "Lancez un éclat de glace qui inflige 1d10 dégâts perforants. Il explose et inflige 2d6 dégâts de froid aux créatures proches, en laissant une surface de glace. Même en cas d'échec, l'éclat explose.",
+    "iconUrl": "https://bg3.wiki/w/images/c/c0/Ice_Knife_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Ice_Knife"
+  },
+  {
+    "id": "thunderwave",
+    "name": "Vague tonnante",
+    "nameEn": "Thunderwave",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "thunder"
+      }
+    ],
+    "save": "CON",
+    "description": "Libérez une vague de force tonitruante qui repousse toutes les créatures et tous les objets de la zone, en infligeant des dégâts de tonnerre.",
+    "iconUrl": "https://bg3.wiki/w/images/2/2b/Thunderwave_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Thunderwave"
+  },
+  {
+    "id": "blight",
+    "name": "Flétrissement",
+    "nameEn": "Blight",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "damages": [
+      {
+        "dice": "8d8",
+        "type": "necrotic"
+      }
+    ],
+    "save": "CON",
+    "description": "Inflige 8d8 dégâts nécrotiques à une cible. Les plantes subissent les dégâts maximaux et ont un désavantage au jet de sauvegarde.",
+    "iconUrl": "https://bg3.wiki/w/images/d/dc/Blight_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Blight"
+  },
+  {
+    "id": "bone-chill",
+    "name": "Frisson glacial",
+    "nameEn": "Bone Chill",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d8",
+        "type": "necrotic"
+      }
+    ],
+    "description": "Empêche la cible de récupérer des points de vie jusqu'à votre prochain tour. Elle ne peut pas aider les personnages à terre. Une cible morte-vivante a un désavantage aux jets d'attaque.",
+    "iconUrl": "https://bg3.wiki/w/images/5/5a/Bone_Chill_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Bone_Chill"
+  },
+  {
+    "id": "acid-splash",
+    "name": "Aspersion acide",
+    "nameEn": "Acid Splash",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d6",
+        "type": "acid"
+      }
+    ],
+    "save": "DEX",
+    "description": "Lancez une bulle d'acide qui blesse chaque créature touchée.",
+    "iconUrl": "https://bg3.wiki/w/images/7/7c/Acid_Splash_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Acid_Splash"
+  },
+  {
+    "id": "shocking-grasp",
+    "name": "Poigne électrique",
+    "nameEn": "Shocking Grasp",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d8",
+        "type": "lightning"
+      }
+    ],
+    "description": "La cible ne peut pas utiliser de réaction. Ce sort a l'avantage contre les créatures portant une armure métallique.",
+    "iconUrl": "https://bg3.wiki/w/images/7/79/Shocking_Grasp_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Shocking_Grasp"
+  },
+  {
+    "id": "counterspell",
+    "name": "Contresort",
+    "nameEn": "Counterspell",
+    "level": 3,
+    "costs": [
+      "reaction",
+      "3"
+    ],
+    "description": "Tentez d'interrompre un sort en train d'être lancé.",
+    "iconUrl": "https://bg3.wiki/w/images/3/35/Counterspell_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Counterspell"
+  },
+  {
+    "id": "melf-s-acid-arrow",
+    "name": "Flèche acide de Melf",
+    "nameEn": "Melf's Acid Arrow",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "4d4",
+        "type": "acid"
+      },
+      {
+        "dice": "2d4",
+        "type": "acid"
+      }
+    ],
+    "description": "Tirez une flèche verte qui éclate en une gerbe d'acide. Inflige 4d4 dégâts d'acide immédiatement, puis 2d4 dégâts d'acide à la fin du prochain tour de la cible. En cas d'échec, la cible subit quand même la moitié des dégâts initiaux, mais pas ceux de la fin de son tour.",
+    "iconUrl": "https://bg3.wiki/w/images/6/64/Melf%27s_Acid_Arrow_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Melf's_Acid_Arrow"
+  },
+  {
+    "id": "ray-of-sickness",
+    "name": "Rayon empoisonné",
+    "nameEn": "Ray of Sickness",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "poison"
+      }
+    ],
+    "save": "CON",
+    "description": "Peut empoisonner la cible.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ec/Ray_of_Sickness_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Ray_of_Sickness"
+  },
+  {
+    "id": "slow",
+    "name": "Lenteur",
+    "nameEn": "Slow",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Altérez le temps autour de 6 ennemis au plus pour les ralentir. Ils n'iront pas loin, ne pourront pas faire grand-chose et seront plus faciles à toucher.",
+    "iconUrl": "https://bg3.wiki/w/images/a/af/Slow_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Slow"
+  },
+  {
+    "id": "guiding-bolt",
+    "name": "Éclair traçant",
+    "nameEn": "Guiding Bolt",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "4d6",
+        "type": "radiant"
+      }
+    ],
+    "description": "Le prochain jet d'attaque contre cette cible a l'avantage.",
+    "iconUrl": "https://bg3.wiki/w/images/8/82/Guiding_Bolt_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Guiding_Bolt"
+  },
+  {
+    "id": "hold-person",
+    "name": "Immobilisation de personne",
+    "nameEn": "Hold Person",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Immobilisez un ennemi humanoïde. Il ne peut ni se déplacer, ni agir, ni réagir. Les attaques à 3 m ou moins sont toujours des coups critiques. À la fin de chaque tour, la créature peut faire un jet de sauvegarde de Sagesse pour mettre fin à l'effet.",
+    "iconUrl": "https://bg3.wiki/w/images/7/7e/Hold_Person_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hold_Person"
+  },
+  {
+    "id": "thunderous-smite",
+    "name": "Frappe tonitruante",
+    "nameEn": "Thunderous Smite",
+    "level": 1,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "2d6",
+        "type": "thunder"
+      }
+    ],
+    "save": "STR",
+    "description": "Votre arme de corps à corps résonne comme le tonnerre quand vous frappez : elle repousse la cible de 3 m et peut la renverser.",
+    "iconUrl": "https://bg3.wiki/w/images/4/4b/Thunderous_Smite_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Thunderous_Smite"
+  },
+  {
+    "id": "inflict-wounds",
+    "name": "Blessure",
+    "nameEn": "Inflict Wounds",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "3d10",
+        "type": "necrotic"
+      }
+    ],
+    "description": "Putréfiez une créature avec l'énergie nécrotique qui emplit vos mains.",
+    "iconUrl": "https://bg3.wiki/w/images/f/f4/Inflict_Wounds_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Inflict_Wounds"
+  },
+  {
+    "id": "blindness",
+    "name": "Cécité",
+    "nameEn": "Blindness",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "save": "CON",
+    "description": "Aveuglez une créature. Les jets d'attaque contre elle ont l'avantage, et elle attaque avec un désavantage.",
+    "iconUrl": "https://bg3.wiki/w/images/1/13/Blindness_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Blindness"
+  },
+  {
+    "id": "burning-hands",
+    "name": "Mains brûlantes",
+    "nameEn": "Burning Hands",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "3d6",
+        "type": "fire"
+      }
+    ],
+    "save": "DEX",
+    "description": "Chaque cible inflammable subit 3d6 dégâts de feu.",
+    "iconUrl": "https://bg3.wiki/w/images/3/37/Burning_Hands_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Burning_Hands"
+  },
+  {
+    "id": "command-grovel",
+    "name": "Injonction : à plat ventre",
+    "nameEn": "Command: Grovel",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "WIS",
+    "description": "Ordonnez à une créature de se jeter à terre immédiatement et de ne rien faire d'autre.",
+    "iconUrl": "https://bg3.wiki/w/images/0/09/Command_Grovel_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Command:_Grovel"
+  },
+  {
+    "id": "branding-smite",
+    "name": "Frappe marquante",
+    "nameEn": "Branding Smite",
+    "level": 2,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "2d6",
+        "type": "radiant"
+      }
+    ],
+    "concentration": true,
+    "description": "Votre arme brille d'un éclat astral quand vous frappez et peut marquer vos cibles de lumière, les empêchant de devenir invisibles.",
+    "iconUrl": "https://bg3.wiki/w/images/8/80/Branding_Smite_Melee_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Branding_Smite"
+  },
+  {
+    "id": "githyanki-psionics-jump",
+    "name": "Psionique githyanki : saut",
+    "nameEn": "Githyanki Psionics: Jump",
+    "level": 1,
+    "costs": [
+      "action"
+    ],
+    "recharge": "Long Rest",
+    "description": "Triple la distance de saut d'une créature.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d2/Enhance_Leap_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Githyanki_Psionics:_Jump"
+  },
+  {
+    "id": "hunter-s-mark",
+    "name": "Marque du chasseur",
+    "nameEn": "Hunter's Mark",
+    "level": 1,
+    "costs": [
+      "bonus",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d6"
+      }
+    ],
+    "concentration": true,
+    "description": "Désignez une créature comme votre proie : vous lui infligez 1d6 dégâts de l'arme supplémentaires chaque fois que vous la touchez avec une attaque armée.",
+    "iconUrl": "https://bg3.wiki/w/images/1/1b/Hunter%27s_Mark_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hunter's_Mark"
+  },
+  {
+    "id": "aid",
+    "name": "Aide",
+    "nameEn": "Aid",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "description": "Renforcez la résistance et la détermination de vos alliés : ils récupèrent des points de vie et leur maximum de points de vie augmente.",
+    "iconUrl": "https://bg3.wiki/w/images/a/a1/Aid_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Aid"
+  },
+  {
+    "id": "shield-spell",
+    "name": "Bouclier",
+    "nameEn": "Shield",
+    "level": 1,
+    "costs": [
+      "reaction",
+      "1"
+    ],
+    "description": "Quand un ennemi est sur le point de vous toucher, utilisez votre réaction pour augmenter votre classe d'armure de 5. Vous ne subissez pas non plus de dégâts de Projectile magique. Ces effets durent jusqu'au début de votre prochain tour.",
+    "iconUrl": "https://bg3.wiki/w/images/5/5e/Shield_spell_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Shield_(spell)"
+  },
+  {
+    "id": "bless",
+    "name": "Bénédiction",
+    "nameEn": "Bless",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "concentration": true,
+    "description": "Bénissez jusqu'à 3 créatures. Elles gagnent un bonus de +1d4 aux jets d'attaque et aux jets de sauvegarde.",
+    "iconUrl": "https://bg3.wiki/w/images/e/e5/Bless_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Bless"
+  },
+  {
+    "id": "poison-spray",
+    "name": "Bouffée de poison",
+    "nameEn": "Poison Spray",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d12",
+        "type": "poison"
+      }
+    ],
+    "save": "CON",
+    "description": "Projetez un nuage de gaz nocif qui inflige 1d12 dégâts de poison à une cible.",
+    "iconUrl": "https://bg3.wiki/w/images/5/53/Poison_Spray_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Poison_Spray"
+  },
+  {
+    "id": "magic-missile",
+    "name": "Projectile magique",
+    "nameEn": "Magic Missile",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d4+1",
+        "type": "force"
+      },
+      {
+        "dice": "1d4+1",
+        "type": "force"
+      },
+      {
+        "dice": "1d4+1",
+        "type": "force"
+      }
+    ],
+    "description": "Créez trois fléchettes de force magique qui infligent chacune 1d4 + 1 dégâts de force à leur cible. Elles touchent toujours, et chacune peut viser une cible différente.",
+    "iconUrl": "https://bg3.wiki/w/images/c/c4/Magic_Missile_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Magic_Missile"
+  },
+  {
+    "id": "eldritch-blast",
+    "name": "Décharge occulte",
+    "nameEn": "Eldritch Blast",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d10",
+        "type": "force"
+      }
+    ],
+    "description": "Invoquez un rayon d'énergie crépitante. Inflige 1d10 dégâts de force à une cible.",
+    "iconUrl": "https://bg3.wiki/w/images/3/3b/Eldritch_Blast_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Eldritch_Blast"
+  },
+  {
+    "id": "spirit-guardians-necrotic",
+    "name": "Esprits gardiens (nécrotique)",
+    "nameEn": "Spirit Guardians: Necrotic",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "3d8",
+        "type": "necrotic"
+      }
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Appelez des esprits pour protéger la zone autour de vous.",
+    "iconUrl": "https://bg3.wiki/w/images/b/b4/Spirit_Guardians_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Spirit_Guardians_(Necrotic)"
+  },
+  {
+    "id": "dominate-person",
+    "name": "Domination de personne",
+    "nameEn": "Dominate Person",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Dominez un humanoïde proche. Les alliés ne sont pas affectés.",
+    "iconUrl": "https://bg3.wiki/w/images/6/6c/Dominate_Person_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Dominate_Person"
+  },
+  {
+    "id": "mass-cure-wounds",
+    "name": "Soins de groupe",
+    "nameEn": "Mass Cure Wounds",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "damages": [
+      {
+        "dice": "3d8+Spellcastingmod",
+        "type": "healing"
+      }
+    ],
+    "description": "Libérez une vibration apaisante d'énergie qui vous soigne, ainsi que les alliés proches.",
+    "iconUrl": "https://bg3.wiki/w/images/4/4a/Mass_Cure_Wounds_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mass_Cure_Wounds"
+  },
+  {
+    "id": "calm-emotions",
+    "name": "Apaisement des émotions",
+    "nameEn": "Calm Emotions",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Les humanoïdes ne peuvent pas être charmés, effrayés ni enragés.",
+    "iconUrl": "https://bg3.wiki/w/images/c/cc/Calm_Emotions_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Calm_Emotions"
+  },
+  {
+    "id": "sleep",
+    "name": "Sommeil",
+    "nameEn": "Sleep",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "description": "Plongez des créatures dans un sommeil magique. Choisissez des cibles totalisant jusqu'à 24 points de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/9/9b/Sleep_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Sleep"
+  },
+  {
+    "id": "fireball",
+    "name": "Boule de feu",
+    "nameEn": "Fireball",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "8d6",
+        "type": "fire"
+      }
+    ],
+    "save": "DEX",
+    "description": "Projetez de vos doigts une flamme vive qui explose à l'impact et embrase tout aux alentours, infligeant 8d6 dégâts de feu.",
+    "iconUrl": "https://bg3.wiki/w/images/2/29/Fireball_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Fireball"
+  },
+  {
+    "id": "phantasmal-killer",
+    "name": "Assassin imaginaire",
+    "nameEn": "Phantasmal Killer",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "damages": [
+      {
+        "dice": "4d10",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Hantez une créature avec des illusions de ses pires peurs. Elle subit 4d10 dégâts psychiques par tour, ne peut pas se déplacer et a un désavantage aux tests de caractéristique et aux jets d'attaque.",
+    "iconUrl": "https://bg3.wiki/w/images/6/6b/Phantasmal_Killer_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Phantasmal_Killer"
+  },
+  {
+    "id": "blinding-smite",
+    "name": "Frappe aveuglante",
+    "nameEn": "Blinding Smite",
+    "level": 3,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "3d8",
+        "type": "radiant"
+      }
+    ],
+    "save": "CON",
+    "description": "Invoquez un éclat céleste qui peut aveugler votre cible.",
+    "iconUrl": "https://bg3.wiki/w/images/6/67/Blinding_Smite_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Blinding_Smite"
+  },
+  {
+    "id": "crusader-s-mantle",
+    "name": "Aura du croisé",
+    "nameEn": "Crusader's Mantle",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "1d4",
+        "type": "radiant"
+      }
+    ],
+    "concentration": true,
+    "description": "Diffusez un pouvoir sacré qui vous galvanise, vous et les alliés proches. Leurs attaques armées infligent 1d4 dégâts radiants supplémentaires.",
+    "iconUrl": "https://bg3.wiki/w/images/5/5a/Crusader%27s_Mantle_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Crusader's_Mantle"
+  },
+  {
+    "id": "grease",
+    "name": "Graisse",
+    "nameEn": "Grease",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "DEX",
+    "description": "Couvrez le sol de graisse inflammable. La zone devient un terrain difficile, et les créatures qui s'y trouvent peuvent tomber à terre.",
+    "iconUrl": "https://bg3.wiki/w/images/1/1b/Grease_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Grease"
+  },
+  {
+    "id": "silence",
+    "name": "Silence",
+    "nameEn": "Silence",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Créez une sphère insonorisée. Les créatures à l'intérieur sont réduites au silence et immunisées contre les dégâts de tonnerre.",
+    "iconUrl": "https://bg3.wiki/w/images/0/07/Silence_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Silence"
+  },
+  {
+    "id": "invisibility-duergar",
+    "name": "Invisibilité (duergar)",
+    "nameEn": "Invisibility",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "concentration": true,
+    "recharge": "Per battle",
+    "description": "Devenez invisible.",
+    "iconUrl": "https://bg3.wiki/w/images/2/2d/Invisibility_spell_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Invisibility_(duergar)"
+  },
+  {
+    "id": "darkness",
+    "name": "Ténèbres",
+    "nameEn": "Darkness",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Créez un nuage de ténèbres magiques qui obscurcit fortement la zone et aveugle les créatures à l'intérieur. Impossible d'y faire des attaques à distance, vers l'intérieur comme vers l'extérieur.",
+    "iconUrl": "https://bg3.wiki/w/images/1/1d/Darkness_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Darkness"
+  },
+  {
+    "id": "obliging-assistant",
+    "name": "Assistante serviable",
+    "nameEn": "Obliging Assistant",
+    "level": 4,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "3d6+Spellcastingmodifier",
+        "type": "healing"
+      }
+    ],
+    "recharge": "Per turn",
+    "description": "Soignez la Chirurgienne.",
+    "iconUrl": "https://bg3.wiki/w/images/8/85/Cure_Wounds_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Obliging_Assistant"
+  },
+  {
+    "id": "conjure-elemental-water-elemental",
+    "name": "Invocation d'élémentaire : élémentaire de l'eau",
+    "nameEn": "Conjure Elemental: Water Elemental",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "description": "L'élémentaire de l'eau peut utiliser Souffle hivernal et Coup, et ses poings infligent un châtiment glacé à vos ennemis.",
+    "iconUrl": "https://bg3.wiki/w/images/d/dc/Conjure_Elemental_Water_Elemental_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Conjure_Elemental:_Water_Elemental"
+  },
+  {
+    "id": "healing-word",
+    "name": "Mot de guérison",
+    "nameEn": "Healing Word",
+    "level": 1,
+    "costs": [
+      "bonus",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d4+Spellcastingmod",
+        "type": "healing"
+      }
+    ],
+    "description": "Soignez une créature que vous pouvez voir.",
+    "iconUrl": "https://bg3.wiki/w/images/1/15/Healing_Word_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Healing_Word"
+  },
+  {
+    "id": "see-invisibility",
+    "name": "Détection de l'invisibilité",
+    "nameEn": "See Invisibility",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "save": "DEX",
+    "description": "Vous voyez les créatures invisibles, et pouvez les révéler aux autres.",
+    "iconUrl": "https://bg3.wiki/w/images/7/7e/See_Invisibility_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/See_Invisibility"
+  },
+  {
+    "id": "command-flee",
+    "name": "Injonction : fuis",
+    "nameEn": "Command: Flee",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "WIS",
+    "description": "Ordonnez à une créature de vous fuir à son tour et de ne rien faire d'autre.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ea/Command_Flee_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Command:_Flee"
+  },
+  {
+    "id": "hunger-of-hadar",
+    "name": "Faim d'Hadar",
+    "nameEn": "Hunger of Hadar",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "2d6",
+        "type": "cold"
+      },
+      {
+        "dice": "2d6",
+        "type": "acid"
+      }
+    ],
+    "save": "DEX",
+    "concentration": true,
+    "description": "Les créatures dans cette sphère noire sont aveuglées et subissent des dégâts au début et à la fin de leur tour.",
+    "iconUrl": "https://bg3.wiki/w/images/1/19/Hunger_of_Hadar_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hunger_of_Hadar"
+  },
+  {
+    "id": "beckoning-darkness",
+    "name": "Ténèbres envoûtantes",
+    "nameEn": "Beckoning Darkness",
+    "level": 4,
+    "costs": [
+      "bonus"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "necrotic"
+      }
+    ],
+    "save": "CHA",
+    "description": "Maudissez une créature pour qu'elle soit hantée par les ténèbres. Elle subit 2d8 dégâts nécrotiques si elle entre ou commence son tour dans une zone faiblement ou fortement obscurcie.",
+    "iconUrl": "https://bg3.wiki/w/images/6/6c/Generic_Darkness_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Beckoning_Darkness"
+  },
+  {
+    "id": "lightning-bolt",
+    "name": "Éclair",
+    "nameEn": "Lightning Bolt",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "8d6",
+        "type": "lightning"
+      }
+    ],
+    "save": "DEX",
+    "description": "Projetez une décharge de foudre qui touche toutes les créatures sur sa ligne.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ee/Lightning_Bolt_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Lightning_Bolt"
+  },
+  {
+    "id": "chromatic-orb-cold",
+    "name": "Orbe chromatique : froid",
+    "nameEn": "Chromatic Orb: Cold",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "cold"
+      }
+    ],
+    "description": "Projetez une sphère d'énergie qui inflige 2d8 dégâts de froid et crée une surface de glace.",
+    "iconUrl": "https://bg3.wiki/w/images/5/5d/Chromatic_Orb_Cold_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Chromatic_Orb:_Cold"
+  },
+  {
+    "id": "lesser-restoration",
+    "name": "Restauration partielle",
+    "nameEn": "Lesser Restoration",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "description": "Guérissez une créature de la maladie, de l'empoisonnement, de la paralysie ou de la cécité.",
+    "iconUrl": "https://bg3.wiki/w/images/c/c6/Lesser_Restoration_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Lesser_Restoration"
+  },
+  {
+    "id": "blur",
+    "name": "Flou",
+    "nameEn": "Blur",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Les attaquants ont un désavantage aux jets d'attaque contre vous.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d4/Blur_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Blur"
+  },
+  {
+    "id": "vicious-mockery",
+    "name": "Moquerie cruelle",
+    "nameEn": "Vicious Mockery",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d4",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "description": "Insultez une créature : elle a un désavantage à son prochain jet d'attaque.",
+    "iconUrl": "https://bg3.wiki/w/images/a/a7/Vicious_Mockery_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Vicious_Mockery"
+  },
+  {
+    "id": "scorching-ray",
+    "name": "Rayon ardent",
+    "nameEn": "Scorching Ray",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "2d6",
+        "type": "fire"
+      },
+      {
+        "dice": "2d6",
+        "type": "fire"
+      },
+      {
+        "dice": "2d6",
+        "type": "fire"
+      }
+    ],
+    "description": "Projetez 3 rayons de feu. Chacun inflige 2d6 dégâts de feu.",
+    "iconUrl": "https://bg3.wiki/w/images/1/14/Scorching_Ray_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Scorching_Ray"
+  },
+  {
+    "id": "entangle",
+    "name": "Enchevêtrement",
+    "nameEn": "Entangle",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "STR",
+    "concentration": true,
+    "description": "Des lianes jaillissent du sol, qui devient un terrain difficile, et peuvent enchevêtrer les créatures qui s'y trouvent.",
+    "iconUrl": "https://bg3.wiki/w/images/6/63/Entangle_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Entangle"
+  },
+  {
+    "id": "conjure-elemental-fire-elemental",
+    "name": "Invocation d'élémentaire : élémentaire du feu",
+    "nameEn": "Conjure Elemental: Fire Elemental",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "description": "L'élémentaire du feu peut utiliser Contact incandescent et Braise jaillissante, et peut faire brûler vos ennemis.",
+    "iconUrl": "https://bg3.wiki/w/images/a/ab/Conjure_Elemental_Fire_Elemental_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Conjure_Elemental:_Fire_Elemental"
+  },
+  {
+    "id": "psychic-rend",
+    "name": "Déchirure psychique",
+    "nameEn": "Psychic Rend",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "2d8+3",
+        "type": "psychic"
+      }
+    ],
+    "save": "INT",
+    "recharge": "Per turn",
+    "description": "Plongez dans l'esprit d'un ennemi et mettez-le en pièces : il a un désavantage aux tests et aux jets de sauvegarde d'Intelligence et de Sagesse.",
+    "iconUrl": "https://bg3.wiki/w/images/9/9e/Mind_Spike_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Psychic_Rend"
+  },
+  {
+    "id": "death-ward",
+    "name": "Protection contre la mort",
+    "nameEn": "Death Ward",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "description": "Protégez une créature de la mort. La prochaine fois que des dégâts devraient réduire ses points de vie à 0, elle reste consciente avec 1 point de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/1/1e/Death_Ward_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Death_Ward"
+  },
+  {
+    "id": "guardian-of-faith",
+    "name": "Gardien de la foi",
+    "nameEn": "Guardian of Faith",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "description": "Invoquez un gardien divin qui attaque les ennemis proches. Chaque fois qu'il inflige des dégâts, il perd autant de points de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/e/e6/Guardian_of_Faith_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Guardian_of_Faith"
+  },
+  {
+    "id": "heat-metal",
+    "name": "Chauffer le métal",
+    "nameEn": "Heat Metal",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "fire"
+      }
+    ],
+    "save": "CON",
+    "concentration": true,
+    "description": "Faites rougir une arme ou une armure métallique : son porteur doit la lâcher, ou subir un désavantage aux jets d'attaque et aux tests de caractéristique.",
+    "iconUrl": "https://bg3.wiki/w/images/8/87/Heat_Metal_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Heat_Metal"
+  },
+  {
+    "id": "wrathful-smite",
+    "name": "Frappe courroucée",
+    "nameEn": "Wrathful Smite",
+    "level": 1,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "1d6",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Votre arme absorbe votre colère quand vous frappez, et peut effrayer votre cible.",
+    "iconUrl": "https://bg3.wiki/w/images/2/27/Wrathful_Smite_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Wrathful_Smite"
+  },
+  {
+    "id": "mage-armour",
+    "name": "Armure du mage",
+    "nameEn": "Mage Armour",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "description": "Entourez une créature sans armure d'une force magique protectrice. Sa classe d'armure passe à 13 + son modificateur de Dextérité.",
+    "iconUrl": "https://bg3.wiki/w/images/a/a2/Mage_Armour_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mage_Armour"
+  },
+  {
+    "id": "hail-of-thorns",
+    "name": "Grêle d'épines",
+    "nameEn": "Hail of Thorns",
+    "level": 1,
+    "costs": [
+      "action",
+      "bonus",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "1d10",
+        "type": "piercing"
+      }
+    ],
+    "save": "DEX",
+    "description": "Tirez une volée d'épines. Elles infligent les dégâts de l'arme à la cible, puis explosent : l'explosion inflige 1d10 dégâts perforants supplémentaires à la cible et aux créatures autour. Les épines explosent même en cas d'échec, et les cibles qui réussissent leur jet de sauvegarde subissent la moitié des dégâts de l'explosion.",
+    "iconUrl": "https://bg3.wiki/w/images/7/72/Hail_of_Thorns_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hail_of_Thorns"
+  },
+  {
+    "id": "cloud-of-daggers",
+    "name": "Nuage de dagues",
+    "nameEn": "Cloud of Daggers",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "4d4",
+        "type": "slashing"
+      }
+    ],
+    "concentration": true,
+    "description": "Invoquez un nuage de dagues tournoyantes qui attaquent toute créature à l'intérieur.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d2/Cloud_of_Daggers_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Cloud_of_Daggers"
+  },
+  {
+    "id": "bane-spell",
+    "name": "Fléau",
+    "nameEn": "Bane",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "CHA",
+    "concentration": true,
+    "description": "Jusqu'à 3 créatures subissent un malus de -1d4 aux jets d'attaque et aux jets de sauvegarde.",
+    "iconUrl": "https://bg3.wiki/w/images/d/de/Bane_spell_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Bane_(spell)"
+  },
+  {
+    "id": "faerie-fire",
+    "name": "Lueurs féeriques",
+    "nameEn": "Faerie Fire",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "DEX",
+    "concentration": true,
+    "description": "Toutes les cibles dans la lumière deviennent visibles, et les jets d'attaque contre elles ont l'avantage.",
+    "iconUrl": "https://bg3.wiki/w/images/a/a1/Faerie_Fire_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Faerie_Fire"
+  },
+  {
+    "id": "enlarge-duergar",
+    "name": "Agrandissement (duergar)",
+    "nameEn": "Enlarge",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "recharge": "Long rest",
+    "description": "Grandissez pour devenir plus fort.",
+    "wikiLink": "https://bg3.wiki/wiki/Enlarge_(duergar)"
+  },
+  {
+    "id": "armour-of-agathys",
+    "name": "Armure d'Agathys",
+    "nameEn": "Armour of Agathys",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "5",
+        "type": "cold"
+      }
+    ],
+    "description": "Gagnez 5 points de vie temporaires et infligez 5 dégâts de froid à toute créature qui vous touche au corps à corps.",
+    "iconUrl": "https://bg3.wiki/w/images/2/2d/Armour_of_Agathys_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Armour_of_Agathys"
+  },
+  {
+    "id": "murderous-cloud-of-daggers",
+    "name": "Nuée de dagues meurtrière",
+    "nameEn": "Murderous Cloud of Daggers",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "6d4",
+        "type": "piercing"
+      }
+    ],
+    "concentration": true,
+    "description": "Invoquez un nuage de dagues tournoyantes qui attaquent quiconque s'y trouve.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d2/Cloud_of_Daggers_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Murderous_Cloud_of_Daggers"
+  },
+  {
+    "id": "produce-flame",
+    "name": "Production de flamme",
+    "nameEn": "Produce Flame",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d8",
+        "type": "fire"
+      }
+    ],
+    "description": "Une flamme dans votre main éclaire un rayon de 9 m et inflige 1d8 dégâts de feu quand elle est lancée.",
+    "iconUrl": "https://bg3.wiki/w/images/8/8b/Produce_Flame_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Produce_Flame"
+  },
+  {
+    "id": "mirror-image",
+    "name": "Image miroir",
+    "nameEn": "Mirror Image",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "description": "Créez 3 doubles illusoires de vous-même pour distraire les attaquants. Chaque double augmente votre classe d'armure de 3.",
+    "iconUrl": "https://bg3.wiki/w/images/8/83/Mirror_Image_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mirror_Image"
+  },
+  {
+    "id": "confusion",
+    "name": "Confusion",
+    "nameEn": "Confusion",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Semez la confusion dans un groupe de créatures : elles attaquent au hasard, errent sans but et, parfois, passent leur tour, hébétées.",
+    "iconUrl": "https://bg3.wiki/w/images/9/9e/Confusion_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Confusion"
+  },
+  {
+    "id": "cone-of-cold",
+    "name": "Cône de froid",
+    "nameEn": "Cone of Cold",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "damages": [
+      {
+        "dice": "8d8",
+        "type": "cold"
+      }
+    ],
+    "save": "CON",
+    "description": "Faites jaillir de vos mains une rafale de givre, d'air glacé et de cristaux de neige.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ee/Cone_of_Cold_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Cone_of_Cold"
+  },
+  {
+    "id": "ice-storm",
+    "name": "Tempête de grêle",
+    "nameEn": "Ice Storm",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "bludgeoning"
+      },
+      {
+        "dice": "4d6",
+        "type": "cold"
+      }
+    ],
+    "save": "DEX",
+    "description": "Faites s'abattre du ciel une tempête de grêle et de glace sur toutes les créatures et tous les objets de la zone, en infligeant des dégâts contondants et de froid. Elle crée une surface de glace qui dure 2 tours.",
+    "iconUrl": "https://bg3.wiki/w/images/5/52/Ice_Storm_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Ice_Storm"
+  },
+  {
+    "id": "create-water",
+    "name": "Création d'eau",
+    "nameEn": "Create Water",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "description": "Faites tomber la pluie. Elle éteint les flammes à découvert et forme une surface d'eau.",
+    "iconUrl": "https://bg3.wiki/w/images/7/7f/Create_Water_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Create_Water"
+  },
+  {
+    "id": "ensnaring-strike",
+    "name": "Frappe piégeuse",
+    "nameEn": "Ensnaring Strike",
+    "level": 1,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "1d6",
+        "type": "piercing"
+      }
+    ],
+    "save": "STR",
+    "concentration": true,
+    "description": "Votre attaque fait surgir des ronces qui peuvent entraver votre cible.",
+    "iconUrl": "https://bg3.wiki/w/images/c/c3/Ensnaring_Strike_Ranged_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Ensnaring_Strike"
+  },
+  {
+    "id": "shatter",
+    "name": "Fracassement",
+    "nameEn": "Shatter",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "3d8",
+        "type": "thunder"
+      }
+    ],
+    "save": "CON",
+    "description": "Blesse toutes les créatures et tous les objets proches.",
+    "iconUrl": "https://bg3.wiki/w/images/0/0b/Shatter_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Shatter"
+  },
+  {
+    "id": "hypnotic-pattern",
+    "name": "Motif hypnotique",
+    "nameEn": "Hypnotic Pattern",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Hypnotisez les créatures qui voient le motif. Elles ne peuvent pas vous attaquer, ni se déplacer, ni agir.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ed/Hypnotic_Pattern_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hypnotic_Pattern"
+  },
+  {
+    "id": "cloudkill",
+    "name": "Brume mortelle",
+    "nameEn": "Cloudkill",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "damages": [
+      {
+        "dice": "5d8",
+        "type": "poison"
+      }
+    ],
+    "concentration": true,
+    "description": "Créez un grand nuage qui inflige 5d8 dégâts de poison par tour. Vous pouvez le déplacer à chaque tour.",
+    "iconUrl": "https://bg3.wiki/w/images/0/03/Cloudkill_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Cloudkill"
+  },
+  {
+    "id": "staggering-smite",
+    "name": "Frappe chancelante",
+    "nameEn": "Staggering Smite",
+    "level": 4,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "4d6",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Peut faire chanceler votre cible : elle ne peut pas réagir et risque davantage de rater ses attaques.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d0/Staggering_Smite_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Staggering_Smite"
+  },
+  {
+    "id": "mass-healing-word",
+    "name": "Mot de guérison de groupe",
+    "nameEn": "Mass Healing Word",
+    "level": 3,
+    "costs": [
+      "bonus",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "1d4+Spellcastingmod",
+        "type": "healing"
+      }
+    ],
+    "description": "Soignez vos alliés proches.",
+    "iconUrl": "https://bg3.wiki/w/images/d/de/Mass_Healing_Word_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mass_Healing_Word"
+  },
+  {
+    "id": "searing-smite",
+    "name": "Frappe ardente",
+    "nameEn": "Searing Smite",
+    "level": 1,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "weapon"
+      },
+      {
+        "dice": "1d6",
+        "type": "fire"
+      },
+      {
+        "dice": "1d6",
+        "type": "fire"
+      }
+    ],
+    "concentration": true,
+    "description": "Votre arme s'embrase d'une chaleur blanche. En plus des dégâts de l'arme, elle inflige 1d6 dégâts de feu et marque la cible de Frappe ardente.",
+    "iconUrl": "https://bg3.wiki/w/images/4/46/Searing_Smite_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Searing_Smite"
+  },
+  {
+    "id": "colour-spray",
+    "name": "Couleurs dansantes",
+    "nameEn": "Colour Spray",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "description": "Aveuglez des créatures totalisant jusqu'à 33 points de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/2/2f/Colour_Spray_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Colour_Spray"
+  },
+  {
+    "id": "compelled-duel",
+    "name": "Duel forcé",
+    "nameEn": "Compelled Duel",
+    "level": 1,
+    "costs": [
+      "bonus",
+      "1"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Forcez un ennemi à n'attaquer que vous : il a un désavantage contre toute autre cible.",
+    "iconUrl": "https://bg3.wiki/w/images/c/ce/Compelled_Duel_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Compelled_Duel"
+  },
+  {
+    "id": "invisibility-spell",
+    "name": "Invisibilité",
+    "nameEn": "Invisibility",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Touchez une créature pour la rendre invisible. Les attaques contre elle ont un désavantage, et elle attaque avec l'avantage.",
+    "iconUrl": "https://bg3.wiki/w/images/2/2d/Invisibility_spell_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Invisibility_(spell)"
+  },
+  {
+    "id": "fog-cloud",
+    "name": "Nappe de brouillard",
+    "nameEn": "Fog Cloud",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "concentration": true,
+    "description": "Créez un nuage de brouillard épais qui obscurcit fortement la zone et aveugle les créatures à l'intérieur.",
+    "iconUrl": "https://bg3.wiki/w/images/f/fc/Fog_Cloud_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Fog_Cloud"
+  },
+  {
+    "id": "disintegrate",
+    "name": "Désintégration",
+    "nameEn": "Disintegrate",
+    "level": 6,
+    "costs": [
+      "action",
+      "6"
+    ],
+    "damages": [
+      {
+        "dice": "10d6+40",
+        "type": "force"
+      }
+    ],
+    "save": "DEX",
+    "description": "Si la cible rate un jet de sauvegarde de Dextérité et que le sort réduit ses points de vie à 0, elle est réduite en cendres.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ee/Disintegrate_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Disintegrate"
+  },
+  {
+    "id": "bestow-curse-attack-disadvantage",
+    "name": "Malédiction : désavantage aux attaques",
+    "nameEn": "Bestow Curse: Attack Disadvantage",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Maudissez une créature d'un toucher. Elle a un désavantage aux jets d'attaque contre vous.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d9/Bestow_Curse_Attack_Disadvantage_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Bestow_Curse:_Attack_Disadvantage"
+  },
+  {
+    "id": "tasha-s-hideous-laughter",
+    "name": "Fou rire de Tasha",
+    "nameEn": "Tasha's Hideous Laughter",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Faites tomber une créature à terre, prise d'un fou rire qui l'empêche de se relever.",
+    "iconUrl": "https://bg3.wiki/w/images/a/ae/Tasha%27s_Hideous_Laughter_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Tasha's_Hideous_Laughter"
+  },
+  {
+    "id": "chain-lightning",
+    "name": "Chaîne d'éclairs",
+    "nameEn": "Chain Lightning",
+    "level": 6,
+    "costs": [
+      "action",
+      "6"
+    ],
+    "damages": [
+      {
+        "dice": "10d8",
+        "type": "lightning"
+      }
+    ],
+    "save": "DEX",
+    "description": "Frappez un ennemi de la foudre. Trois éclairs jaillissent ensuite de la cible pour électrocuter jusqu'à trois autres ennemis à portée.",
+    "iconUrl": "https://bg3.wiki/w/images/8/81/Chain_Lightning_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Chain_Lightning"
+  },
+  {
+    "id": "polymorph",
+    "name": "Métamorphose",
+    "nameEn": "Polymorph",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Transformez une créature en mouton inoffensif.",
+    "iconUrl": "https://bg3.wiki/w/images/5/53/Polymorph_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Polymorph"
+  },
+  {
+    "id": "fear",
+    "name": "Terreur",
+    "nameEn": "Fear",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Les cibles hostiles lâchent tout et sont terrorisées : elles ont un désavantage aux tests de caractéristique et aux jets d'attaque.",
+    "iconUrl": "https://bg3.wiki/w/images/5/53/Fear_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Fear"
+  },
+  {
+    "id": "overwhelming-grief",
+    "name": "Chagrin accablant",
+    "nameEn": "Overwhelming Grief",
+    "level": 4,
+    "costs": [
+      "bonus"
+    ],
+    "damages": [
+      {
+        "dice": "1d8",
+        "type": "necrotic"
+      },
+      {
+        "dice": "1d4",
+        "type": "necrotic"
+      }
+    ],
+    "save": "CON",
+    "description": "Le justicier frappe l'esprit de son ennemi avec une pure malveillance, lui infligeant l'Appel de la Dame sombre.",
+    "iconUrl": "https://bg3.wiki/w/images/6/6c/Generic_Darkness_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Overwhelming_Grief"
+  },
+  {
+    "id": "withering-touch",
+    "name": "Contact flétrissant",
+    "nameEn": "Withering Touch",
+    "level": 4,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "4d8+3",
+        "type": "necrotic"
+      }
+    ],
+    "description": "Touchez une créature proche et déversez votre magie fétide jusque dans son âme.",
+    "iconUrl": "https://bg3.wiki/w/images/f/f4/Inflict_Wounds_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Withering_Touch"
+  },
+  {
+    "id": "hex",
+    "name": "Maléfice",
+    "nameEn": "Hex",
+    "level": 1,
+    "costs": [
+      "bonus",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d6",
+        "type": "necrotic"
+      }
+    ],
+    "concentration": true,
+    "description": "Vos attaques infligent 1d6 dégâts nécrotiques supplémentaires à la cible, qui a un désavantage aux tests d'une caractéristique de votre choix.",
+    "iconUrl": "https://bg3.wiki/w/images/a/ad/Hex_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hex"
+  },
+  {
+    "id": "thorn-whip",
+    "name": "Fouet épineux",
+    "nameEn": "Thorn Whip",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "1d6",
+        "type": "piercing"
+      }
+    ],
+    "description": "Attire la créature de 3 m vers vous.",
+    "iconUrl": "https://bg3.wiki/w/images/8/81/Thorn_Whip_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Thorn_Whip"
+  },
+  {
+    "id": "dissonant-whispers",
+    "name": "Murmures dissonants",
+    "nameEn": "Dissonant Whispers",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "3d6",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "description": "Effrayez une créature : elle a un désavantage aux tests de caractéristique et aux jets d'attaque, et ne peut pas se déplacer.",
+    "iconUrl": "https://bg3.wiki/w/images/c/ca/Dissonant_Whispers_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Dissonant_Whispers"
+  },
+  {
+    "id": "shield-of-faith",
+    "name": "Bouclier de la foi",
+    "nameEn": "Shield of Faith",
+    "level": 1,
+    "costs": [
+      "bonus",
+      "1"
+    ],
+    "concentration": true,
+    "description": "Entourez une créature d'un champ magique chatoyant qui augmente sa classe d'armure de 2.",
+    "iconUrl": "https://bg3.wiki/w/images/c/cc/Shield_of_Faith_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Shield_of_Faith"
+  },
+  {
+    "id": "web",
+    "name": "Toile d'araignée",
+    "nameEn": "Web",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "save": "DEX",
+    "concentration": true,
+    "description": "Couvrez une zone d'une toile épaisse et inflammable qui peut engluer les créatures à l'intérieur. Un allié peut utiliser l'action Aider pour tenter d'arracher la toile.",
+    "iconUrl": "https://bg3.wiki/w/images/f/fc/Web_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Web"
+  },
+  {
+    "id": "witch-bolt",
+    "name": "Maléfice de foudre",
+    "nameEn": "Witch Bolt",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "1d12",
+        "type": "lightning"
+      }
+    ],
+    "concentration": true,
+    "description": "Reliez-vous à une cible par un trait de foudre. Infligez 1d12 dégâts de foudre supplémentaires à chaque tour en l'activant.",
+    "iconUrl": "https://bg3.wiki/w/images/b/ba/Witch_Bolt_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Witch_Bolt"
+  },
+  {
+    "id": "command",
+    "name": "Injonction",
+    "nameEn": "Command",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "WIS",
+    "description": "Ordonnez à une créature de fuir, de s'approcher, de s'arrêter, de se jeter à terre ou de lâcher son arme. La cible doit réussir un jet de sauvegarde de Sagesse pour résister.",
+    "iconUrl": "https://bg3.wiki/w/images/b/b1/Command_Halt_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Command"
+  },
+  {
+    "id": "sunbeam",
+    "name": "Rayon de soleil",
+    "nameEn": "Sunbeam",
+    "level": 6,
+    "costs": [
+      "action",
+      "6"
+    ],
+    "damages": [
+      {
+        "dice": "6d8",
+        "type": "radiant"
+      }
+    ],
+    "save": "CON",
+    "concentration": true,
+    "description": "Un rayon de lumière éclatante brûle et aveugle toutes les créatures sur son passage.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ef/Sunbeam_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Sunbeam"
+  },
+  {
+    "id": "sanctuary",
+    "name": "Sanctuaire",
+    "nameEn": "Sanctuary",
+    "level": 1,
+    "costs": [
+      "bonus",
+      "1"
+    ],
+    "description": "Vous ou un allié ne pouvez pas être ciblé jusqu'à ce que vous attaquiez ou blessiez une créature. Les sorts de zone peuvent toujours vous blesser.",
+    "iconUrl": "https://bg3.wiki/w/images/2/20/Sanctuary_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Sanctuary"
+  },
+  {
+    "id": "no-rest-for-the-wicked",
+    "name": "Pas de repos pour les méchants",
+    "nameEn": "No Rest for the Wicked",
+    "level": 3,
+    "costs": [
+      "bonus"
+    ],
+    "description": "La mort n'est qu'un contretemps : relevez un mort-vivant tombé avec la moitié de ses points de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/b/ba/Animate_Dead_Zombie_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/No_Rest_for_the_Wicked"
+  },
+  {
+    "id": "reach-from-beyond",
+    "name": "Étreinte de l'au-delà",
+    "nameEn": "Reach from Beyond",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "2d4+Spellcastingmod",
+        "type": "necrotic"
+      }
+    ],
+    "recharge": "Per turn",
+    "description": "Souillez une cible de la magie putréfiante de Myrkul.",
+    "iconUrl": "https://bg3.wiki/w/images/5/5a/Bone_Chill_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Reach_from_Beyond"
+  },
+  {
+    "id": "command-halt",
+    "name": "Injonction : halte",
+    "nameEn": "Command: Halt",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "save": "WIS",
+    "description": "Ordonnez à une créature de s'arrêter : elle ne peut ni se déplacer ni faire aucune action.",
+    "iconUrl": "https://bg3.wiki/w/images/b/b1/Command_Halt_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Command:_Halt"
+  },
+  {
+    "id": "conjure-elemental",
+    "name": "Invocation d'élémentaire",
+    "nameEn": "Conjure Elemental",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "description": "Courbez la frontière entre les plans pour qu'ils libèrent un élémentaire allié qui vous suit et combat pour vous.",
+    "iconUrl": "https://bg3.wiki/w/images/6/6d/Conjure_Elemental_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Conjure_Elemental"
+  },
+  {
+    "id": "mind-flayer-domination",
+    "name": "Domination du flagelleur mental",
+    "nameEn": "Mind Flayer Domination",
+    "level": 4,
+    "costs": [
+      "action"
+    ],
+    "save": "INT",
+    "concentration": true,
+    "description": "Dominez un humanoïde proche. Les alliés ne sont pas affectés. Chaque fois que la créature dominée subit des dégâts, elle peut refaire son jet de sauvegarde contre votre domination.",
+    "iconUrl": "https://bg3.wiki/w/images/6/6c/Dominate_Person_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mind_Flayer_Domination"
+  },
+  {
+    "id": "dancing-lights",
+    "name": "Lumières dansantes",
+    "nameEn": "Dancing Lights",
+    "level": 0,
+    "costs": [
+      "action"
+    ],
+    "concentration": true,
+    "description": "Éclairez un rayon de 9 m.",
+    "iconUrl": "https://bg3.wiki/w/images/c/c2/Dancing_Lights_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Dancing_Lights"
+  },
+  {
+    "id": "mind-mastery",
+    "name": "Maîtrise mentale",
+    "nameEn": "Mind Mastery",
+    "level": 3,
+    "costs": [
+      "action"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "recharge": "Per turn",
+    "description": "Poussez un ennemi à faire une attaque avec son arme contre l'un de ses alliés.",
+    "iconUrl": "https://bg3.wiki/w/images/9/94/Mind_Mastery_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mind_Mastery"
+  },
+  {
+    "id": "mind-spike",
+    "name": "Pointe mentale",
+    "nameEn": "Mind Spike",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "description": "Plongez dans l'esprit d'un ennemi pour lui imposer un désavantage aux jets de sauvegarde de Sagesse.",
+    "iconUrl": "https://bg3.wiki/w/images/9/9e/Mind_Spike_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Mind_Spike"
+  },
+  {
+    "id": "reduce-duergar",
+    "name": "Rapetissement (duergar)",
+    "nameEn": "Reduce",
+    "level": 2,
+    "costs": [
+      "action"
+    ],
+    "description": "Rapetissez pour devenir plus difficile à toucher, mais un peu plus faible.",
+    "iconUrl": "https://bg3.wiki/w/images/1/19/Generic_Utility_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Reduce_(duergar)"
+  },
+  {
+    "id": "life-drain-dark-justiciar",
+    "name": "Drain de vie (justicier sombre)",
+    "nameEn": "Life Drain",
+    "level": 4,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "2d8",
+        "type": "necrotic"
+      }
+    ],
+    "save": "CON",
+    "recharge": "turn",
+    "description": "Inflige 2d8 dégâts nécrotiques et réduit les points de vie maximum de 5. La cible meurt si ses points de vie maximum tombent à 0.",
+    "iconUrl": "https://bg3.wiki/w/images/0/0b/Generic_Necrotic_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Life_Drain_(Dark_Justiciar)"
+  },
+  {
+    "id": "infernal-legacy-hellish-rebuke",
+    "name": "Héritage infernal : représailles infernales",
+    "nameEn": "Infernal Legacy: Hellish Rebuke",
+    "level": 1,
+    "costs": [
+      "reaction"
+    ],
+    "damages": [
+      {
+        "dice": "3d10",
+        "type": "fire"
+      }
+    ],
+    "recharge": "Long rest",
+    "description": "Ripostez contre votre prochain attaquant avec des flammes qui infligent 3d10 dégâts de feu.",
+    "iconUrl": "https://bg3.wiki/w/images/b/b2/Hellish_Rebuke_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Infernal_Legacy:_Hellish_Rebuke"
+  },
+  {
+    "id": "moonbeam",
+    "name": "Rayon de lune",
+    "nameEn": "Moonbeam",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "damages": [
+      {
+        "dice": "2d10",
+        "type": "radiant"
+      }
+    ],
+    "save": "CON",
+    "concentration": true,
+    "description": "Faites descendre un rayon de lumière qui blesse toute créature qui y entre ou y commence son tour. Vous pouvez déplacer le rayon de 18 m par une action.",
+    "iconUrl": "https://bg3.wiki/w/images/7/74/Moonbeam_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Moonbeam"
+  },
+  {
+    "id": "barkskin",
+    "name": "Peau d'écorce",
+    "nameEn": "Barkskin",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Touchez une créature consentante pour durcir sa peau : sa classe d'armure passe à 16 au plus.",
+    "iconUrl": "https://bg3.wiki/w/images/a/ae/Barkskin_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Barkskin"
+  },
+  {
+    "id": "heroism",
+    "name": "Héroïsme",
+    "nameEn": "Heroism",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "concentration": true,
+    "description": "Vous ou une cible êtes immunisé contre l'état effrayé, et gagnez 5 points de vie temporaires à chaque tour.",
+    "iconUrl": "https://bg3.wiki/w/images/2/25/Heroism_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Heroism"
+  },
+  {
+    "id": "crown-of-madness",
+    "name": "Couronne de folie",
+    "nameEn": "Crown of Madness",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Insufflez la folie à un ennemi humanoïde : il attaque la créature la plus proche (autre que vous), même son alliée. À la fin de chaque tour, la créature peut faire un jet de sauvegarde de Sagesse pour mettre fin à l'effet.",
+    "iconUrl": "https://bg3.wiki/w/images/8/8a/Crown_of_Madness_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Crown_of_Madness"
+  },
+  {
+    "id": "shillelagh",
+    "name": "Gourdin magique",
+    "nameEn": "Shillelagh",
+    "level": 0,
+    "costs": [
+      "bonus"
+    ],
+    "description": "Nécessite un bâton ou un gourdin. Votre arme devient magique : elle inflige 1d8 + votre modificateur d'incantation en dégâts contondants, et utilise votre caractéristique d'incantation pour les jets d'attaque.",
+    "iconUrl": "https://bg3.wiki/w/images/9/90/Shillelagh_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Shillelagh"
+  },
+  {
+    "id": "chromatic-orb",
+    "name": "Orbe chromatique",
+    "nameEn": "Chromatic Orb",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "description": "Projetez une sphère d'énergie. Elle inflige 3d8 dégâts de tonnerre, ou 2d8 dégâts d'acide, de froid, de feu, de foudre ou de poison, et crée une surface.",
+    "iconUrl": "https://bg3.wiki/w/images/f/f2/Chromatic_Orb_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Chromatic_Orb"
+  },
+  {
+    "id": "dimension-door",
+    "name": "Porte dimensionnelle",
+    "nameEn": "Dimension Door",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "description": "Téléportez-vous, avec au plus un allié adjacent, vers un endroit que vous voyez. L'allié ne peut pas être plus grand que de taille moyenne.",
+    "iconUrl": "https://bg3.wiki/w/images/e/e5/Dimension_Door_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Dimension_Door"
+  },
+  {
+    "id": "haste",
+    "name": "Hâte",
+    "nameEn": "Haste",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "concentration": true,
+    "description": "Vous ou un allié êtes accéléré : +2 à la classe d'armure, avantage aux jets de sauvegarde de Dextérité, vitesse de déplacement doublée et une action supplémentaire par tour.",
+    "iconUrl": "https://bg3.wiki/w/images/d/d5/Haste_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Haste"
+  },
+  {
+    "id": "vampiric-touch",
+    "name": "Caresse du vampire",
+    "nameEn": "Vampiric Touch",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "damages": [
+      {
+        "dice": "3d6",
+        "type": "necrotic"
+      },
+      {
+        "dice": "3d6",
+        "type": "healing"
+      }
+    ],
+    "concentration": true,
+    "description": "Touchez un ennemi pour aspirer sa force vitale et récupérer la moitié des dégâts en points de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/b/b5/Vampiric_Touch_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Vampiric_Touch"
+  },
+  {
+    "id": "revivify",
+    "name": "Retour à la vie",
+    "nameEn": "Revivify",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "description": "Ramenez un compagnon à la vie avec 1 point de vie.",
+    "iconUrl": "https://bg3.wiki/w/images/e/e3/Revivify_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Revivify"
+  },
+  {
+    "id": "fire-shield",
+    "name": "Bouclier de feu",
+    "nameEn": "Fire Shield",
+    "level": 4,
+    "costs": [
+      "action",
+      "4"
+    ],
+    "description": "Enveloppez votre corps de flammes qui éclairent un rayon de 3 m, vous donnent une résistance aux dégâts de feu ou de froid, et ripostent aux attaques au corps à corps.",
+    "iconUrl": "https://bg3.wiki/w/images/3/31/Fire_Shield_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Fire_Shield"
+  },
+  {
+    "id": "arms-of-hadar",
+    "name": "Bras d'Hadar",
+    "nameEn": "Arms of Hadar",
+    "level": 1,
+    "costs": [
+      "action",
+      "1"
+    ],
+    "damages": [
+      {
+        "dice": "2d6",
+        "type": "necrotic"
+      }
+    ],
+    "save": "STR",
+    "description": "Empêche les cibles d'utiliser des réactions.",
+    "iconUrl": "https://bg3.wiki/w/images/5/5c/Arms_of_Hadar_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Arms_of_Hadar"
+  },
+  {
+    "id": "hellfire-orb",
+    "name": "Orbe des feux infernaux",
+    "nameEn": "Hellfire Orb",
+    "level": 6,
+    "costs": [
+      "action"
+    ],
+    "damages": [
+      {
+        "dice": "20d6",
+        "type": "fire"
+      }
+    ],
+    "save": "DEX",
+    "recharge": "Per Battle",
+    "description": "Projetez une boule de feu infernal explosive qui blesse toutes les créatures et tous les objets proches.",
+    "iconUrl": "https://bg3.wiki/w/images/2/29/Fireball_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Hellfire_Orb"
+  },
+  {
+    "id": "curse-of-terror",
+    "name": "Malédiction de terreur",
+    "nameEn": "Curse of Terror",
+    "level": 0,
+    "costs": [
+      "bonus"
+    ],
+    "damages": [
+      {
+        "dice": "2d4+1",
+        "type": "psychic"
+      }
+    ],
+    "save": "WIS",
+    "description": "Semez la terreur dans le cœur d'une créature pour l'effrayer.",
+    "iconUrl": "https://bg3.wiki/w/images/a/a7/Vicious_Mockery_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Curse_of_Terror"
+  },
+  {
+    "id": "otto-s-irresistible-dance",
+    "name": "Danse irrésistible d'Otto",
+    "nameEn": "Otto's Irresistible Dance",
+    "level": 6,
+    "costs": [
+      "action",
+      "6"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Faites danser une créature : elle ne peut plus agir ni se déplacer. Ses attaquants ont l'avantage aux jets d'attaque.",
+    "iconUrl": "https://bg3.wiki/w/images/8/86/Otto%27s_Irresistible_Dance_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Otto's_Irresistible_Dance"
+  },
+  {
+    "id": "enlarge",
+    "name": "Agrandissement",
+    "nameEn": "Enlarge",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "concentration": true,
+    "description": "Agrandissez une créature. Ses armes infligent 1d4 dégâts supplémentaires, et elle a l'avantage aux tests et aux jets de sauvegarde de Force.",
+    "iconUrl": "https://bg3.wiki/w/images/8/88/Enlarge_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Enlarge"
+  },
+  {
+    "id": "spirit-guardians",
+    "name": "Esprits gardiens",
+    "nameEn": "Spirit Guardians",
+    "level": 3,
+    "costs": [
+      "action",
+      "3"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Appelez des esprits pour vous protéger.",
+    "iconUrl": "https://bg3.wiki/w/images/b/b4/Spirit_Guardians_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Spirit_Guardians"
+  },
+  {
+    "id": "telekinesis",
+    "name": "Télékinésie",
+    "nameEn": "Telekinesis",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "save": "STR",
+    "concentration": true,
+    "description": "Projetez une créature ou un objet jusqu'à 18 m par la pensée. Une fois par tour, vous pouvez réutiliser Télékinésie sans dépenser d'emplacement de sort.",
+    "iconUrl": "https://bg3.wiki/w/images/e/e4/Telekinesis_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Telekinesis"
+  },
+  {
+    "id": "karsus-compulsion",
+    "name": "Contrainte de Karsus",
+    "nameEn": "Karsus' Compulsion",
+    "level": 9,
+    "costs": [
+      "action"
+    ],
+    "description": "Canalisez la magie des pierres pour contrôler la Couronne de Karsus et dominer le Cerveau-mère. Le lanceur doit canaliser ce sort jusqu'à son prochain tour pour qu'il prenne effet.",
+    "iconUrl": "https://bg3.wiki/w/images/e/e2/Karsus%27_Compulsion_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Karsus'_Compulsion"
+  },
+  {
+    "id": "knock",
+    "name": "Déblocage",
+    "nameEn": "Knock",
+    "level": 2,
+    "costs": [
+      "action",
+      "2"
+    ],
+    "description": "Déverrouillez un objet fermé par une serrure ordinaire.",
+    "iconUrl": "https://bg3.wiki/w/images/1/1e/Knock_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Knock"
+  },
+  {
+    "id": "flame-blade",
+    "name": "Lame de feu",
+    "nameEn": "Flame Blade",
+    "level": 2,
+    "costs": [
+      "bonus",
+      "2"
+    ],
+    "description": "Faites apparaître dans votre main un cimeterre enflammé pour 10 tours, qui inflige 3d6 dégâts de feu. Il diffuse une lumière vive dans un rayon de 3 m et une lumière faible dans un rayon de 6 m.",
+    "iconUrl": "https://bg3.wiki/w/images/9/9f/Flame_Blade_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Flame_Blade"
+  },
+  {
+    "id": "insect-plague",
+    "name": "Fléau d'insectes",
+    "nameEn": "Insect Plague",
+    "level": 5,
+    "costs": [
+      "action",
+      "5"
+    ],
+    "damages": [
+      {
+        "dice": "4d10",
+        "type": "piercing"
+      }
+    ],
+    "save": "CON",
+    "concentration": true,
+    "description": "Des criquets attaquent toutes les créatures de la zone, qui devient un terrain difficile, et imposent un désavantage aux tests de Perception.",
+    "iconUrl": "https://bg3.wiki/w/images/1/11/Insect_Plague_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Insect_Plague"
+  },
+  {
+    "id": "eyebite",
+    "name": "Mauvais œil",
+    "nameEn": "Eyebite",
+    "level": 6,
+    "costs": [
+      "action",
+      "6"
+    ],
+    "save": "WIS",
+    "concentration": true,
+    "description": "Vos yeux deviennent des couloirs noirs bordés de dents : votre regard peut inspirer l'effroi, rendre malade ou endormir les créatures.",
+    "iconUrl": "https://bg3.wiki/w/images/e/ef/Eyebite_Panicked_Unfaded_Icon.webp",
+    "wikiLink": "https://bg3.wiki/wiki/Eyebite"
+  }
+]

@@ -1,0 +1,27 @@
+---
+// What casting a spell costs, its icon then its name. The shapes are the game's
+// (and the kbj-la-meujie-v2 combat tracker's): a green circle for an action, an
+// orange triangle for a bonus action, a purple diamond for a reaction, and a
+// blue square with its level for a spell slot.
+interface Props {
+  // "action", "bonus", "reaction", or a spell slot level such as "2".
+  cost: string;
+}
+
+const { cost } = Astro.props;
+
+const LABELS: Record<string, string> = {
+  action: "Action",
+  bonus: "Action bonus",
+  reaction: "Réaction",
+};
+
+const isSlot = /^\d+$/.test(cost);
+const label = isSlot ? `Emplacement de sort de niveau ${cost}` : (LABELS[cost] ?? cost);
+---
+<span class="cost">
+  <span class:list={["cost-icon", `cost-icon--${isSlot ? "slot" : cost}`]} aria-hidden="true">
+    {isSlot && cost}
+  </span>
+  {label}
+</span>

@@ -1,4 +1,5 @@
 import { normalize } from "../lib/normalize";
+import { find, fold, highlight, snippet } from "../lib/search-text";
 
 const index = document.querySelector<HTMLElement>("#lore-index");
 const search = document.querySelector<HTMLInputElement>("#lore-search");
@@ -48,56 +49,6 @@ function showFromHash() {
   document.querySelector(".book-page")?.scrollTo({ top: 0 });
 }
 
-// Folded text keeps, for each folded character, its index in the original,
-// so a match found in folded text can be highlighted in the original.
-interface Folded {
-  text: string;
-  folded: string;
-  map: number[];
-}
-
-function fold(text: string): Folded {
-  let folded = "";
-  const map: number[] = [];
-  for (let i = 0; i < text.length; i++) {
-    for (const char of normalize(text[i])) {
-      folded += char;
-      map.push(i);
-    }
-  }
-  return { text, folded, map };
-}
-
-function find({ folded, map }: Folded, query: string): [number, number] | null {
-  const at = folded.indexOf(query);
-  if (at === -1) return null;
-  return [map[at], map[at + query.length - 1] + 1];
-}
-
-function mark(text: string): HTMLElement {
-  const element = document.createElement("mark");
-  element.textContent = text;
-  return element;
-}
-
-// Shows the match with some context, cut on word boundaries.
-const CONTEXT = 60;
-function snippet(text: string, [start, end]: [number, number]): (string | Node)[] {
-  let from = Math.max(0, start - CONTEXT);
-  let to = Math.min(text.length, end + CONTEXT);
-  const space = text.indexOf(" ", from);
-  if (from > 0 && space !== -1 && space < start) from = space + 1;
-  const lastSpace = text.lastIndexOf(" ", to);
-  if (to < text.length && lastSpace > end) to = lastSpace;
-  return [
-    from > 0 ? "…" : "",
-    text.slice(from, start),
-    mark(text.slice(start, end)),
-    text.slice(end, to),
-    to < text.length ? "…" : "",
-  ];
-}
-
 const items = [...document.querySelectorAll<HTMLElement>("[data-entry]")].map((item) => {
   const body = document.getElementById(item.dataset.entry ?? "")?.querySelector(".chapter-body");
   const link = item.querySelector("a")!;
@@ -117,11 +68,7 @@ function filter() {
     const inBody = query && !inTitle ? find(body, query) : null;
     item.hidden = Boolean(query) && !inTitle && !inBody;
 
-    link.replaceChildren(
-      ...(inTitle
-        ? [title.text.slice(0, inTitle[0]), mark(title.text.slice(...inTitle)), title.text.slice(inTitle[1])]
-        : [title.text]),
-    );
+    link.replaceChildren(...highlight(title.text, inTitle));
     excerpt.hidden = !inBody;
     excerpt.replaceChildren(...(inBody ? snippet(body.text, inBody) : []));
   }

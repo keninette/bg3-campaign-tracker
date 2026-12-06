@@ -1,0 +1,145 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import SearchBar from "./SearchBar.astro";
+import CostIcon from "./CostIcon.astro";
+import DamageText from "./DamageText.astro";
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
+import "../styles/spells.css";
+import { homeUrl } from "../lib/sessions";
+import { normalize } from "../lib/normalize";
+
+type Spell = CollectionEntry<"spells">["data"];
+
+const spells = (await getCollection("spells")).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, "fr", { sensitivity: "base" }),
+);
+
+const groups = new Map<string, typeof spells>();
+for (const spell of spells) {
+  const letter = normalize(spell.data.name).charAt(0).toUpperCase();
+  groups.set(letter, [...(groups.get(letter) ?? []), spell]);
+}
+
+const ABILITIES: Record<string, string> = {
+  STR: "Force",
+  DEX: "Dextérité",
+  CON: "Constitution",
+  INT: "Intelligence",
+  WIS: "Sagesse",
+  CHA: "Charisme",
+};
+
+const RECHARGES: Record<string, string> = {
+  "per turn": "Une fois par tour",
+  turn: "Une fois par tour",
+  "per battle": "Une fois par combat",
+  "long rest": "Repos long",
+  "short rest": "Repos court",
+};
+
+const isSlot = (cost: string) => /^\d+$/.test(cost);
+
+// What the cost icons don't say: a cantrip, or the level of a spell cast without a slot.
+function tags(spell: Spell): string[] {
+  const level =
+    spell.level === 0
+      ? "Tour de magie"
+      : spell.costs.some(isSlot)
+        ? undefined
+        : `Niveau ${spell.level}`;
+  return [
+    level,
+    spell.concentration ? "Concentration" : undefined,
+    spell.recharge ? (RECHARGES[spell.recharge.toLowerCase()] ?? spell.recharge) : undefined,
+  ].filter((tag): tag is string => Boolean(tag));
+}
+---
+<section class="spell-index">
+  <SearchBar id="spell-search" label="Rechercher un sort" placeholder="Rechercher un sort…" />
+
+  {
+    [...groups].map(([letter, items]) => (
+      <section class="spell-group" data-group>
+        <h2 class="spell-letter">{letter}</h2>
+        {items.map(({ data: spell }) => (
+          <details class="spell" data-entry>
+            <summary>
+              {spell.iconUrl ? (
+                <img
+                  class="spell-icon"
+                  src={spell.iconUrl}
+                  alt=""
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              ) : (
+                <span class="spell-icon" aria-hidden="true" />
+              )}
+              <span class="spell-name" data-name>{spell.name}</span>
+              <span class="spell-snippet" hidden />
+            </summary>
+            <div class="spell-details">
+              {spell.nameEn !== spell.name && (
+                <p class="spell-original">
+                  Nom original : <span lang="en" data-name-en>{spell.nameEn}</span>
+                </p>
+              )}
+              <ul class="spell-tags">
+                {spell.costs.map((cost) => <li><CostIcon cost={cost} /></li>)}
+                {tags(spell).map((tag) => <li>{tag}</li>)}
+              </ul>
+              {(spell.damages || spell.save) && (
+                <dl class="spell-stats">
+                  {spell.damages && (
+                    <div>
+                      <dt>Effet</dt>
+                      <dd>
+                        {spell.damages.map((damage, i) => (
+                          <>
+                            {i > 0 && " · "}
+                            <DamageText {...damage} />
+                          </>
+                        ))}
+                      </dd>
+                    </div>
+                  )}
+                  {spell.save && (
+                    <div>
+                      <dt>Jet de sauvegarde</dt>
+                      <dd>
+                        <i class="save-icon fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        {ABILITIES[spell.save] ?? spell.save}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              <p class="spell-description" data-description>{spell.description}</p>
+              {spell.wikiLink && (
+                <a class="spell-wiki" href={spell.wikiLink} target="_blank" rel="noopener noreferrer">
+                  Voir sur bg3.wiki ↗
+                </a>
+              )}
+            </div>
+          </details>
+        ))}
+      </section>
+    ))
+  }
+
+  <p class="spell-empty" id="spell-empty" hidden>Aucun résultat.</p>
+
+  <nav class="book-nav" aria-label="Navigation">
+    <a href={homeUrl}>
+      <span class="book-nav-title">← Retour à l'accueil</span>
+    </a>
+  </nav>
+</section>
+
+<script>
+  import "../scripts/spells";
+</script>

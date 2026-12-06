@@ -1,0 +1,318 @@
+/* Same look as the lore index (lore.css), with spells that open in place. */
+.spell-index {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  margin: 0 auto;
+  font-size: clamp(1.04rem, 2vw, 1.16rem);
+}
+
+.spell-index [hidden] {
+  display: none !important;
+}
+
+.spell-group + .spell-group {
+  margin-top: 1.6rem;
+}
+
+.spell-letter {
+  margin: 0 0 0.4rem;
+  color: #764726;
+  font-size: 1.6rem;
+  font-weight: normal;
+  border-bottom: 1px solid #98734240;
+}
+
+.spell + .spell {
+  border-top: 1px dotted #98734240;
+}
+
+.spell {
+  --chevron: 0.8rem;
+  --icon: 2.5rem;
+  --gap: 0.65rem;
+  /* Where the names start, to line up the excerpt and the details with them */
+  --text-start: calc(var(--chevron) + var(--icon) + 2 * var(--gap));
+}
+
+/* The whole row is the tap target: chevron, icon, names, then the excerpt on its own line. */
+.spell summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--gap);
+  padding: 0.35rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.spell summary::-webkit-details-marker {
+  display: none;
+}
+
+.spell summary::before {
+  flex: none;
+  width: var(--chevron);
+  color: #987342;
+  font-size: 0.7em;
+  text-align: center;
+  content: "▶";
+  transition: transform 0.2s;
+}
+
+.spell[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.spell-icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  border: 1px solid #98734280;
+  border-radius: 4px;
+  background: #3a281a;
+  box-shadow: 0 1px 3px #4e321f40;
+  object-fit: cover;
+}
+
+.spell summary:hover .spell-name,
+.spell summary:focus-visible .spell-name {
+  text-decoration: underline;
+}
+
+.spell summary:focus-visible {
+  outline: 1px dotted #79552f;
+  outline-offset: 2px;
+}
+
+.spell-name {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Cost shapes, with the colors of the kbj-la-meujie-v2 combat tracker, except a
+   paler blue for the spell slot, softer on the parchment */
+.cost-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: #2f3850;
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.cost-icon--action {
+  border-radius: 50%;
+  background: #1f5230;
+}
+
+.cost-icon--bonus {
+  background: #da5100;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.cost-icon--reaction {
+  background: #9c4dcc;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.cost-icon--slot {
+  border-radius: 3px;
+  background: #b4dbe6;
+  box-shadow: inset 0 0 0 1px #2f385033;
+}
+
+/* A cost in the details: its icon, then its name */
+.cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.spell-original {
+  margin: 0.1rem 0 0.4rem;
+  color: #67492d;
+  font-size: 0.9em;
+}
+
+.spell-original span {
+  font-style: italic;
+}
+
+.damage {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25rem;
+}
+
+.damage-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.damage-type--bludgeoning,
+.damage-type--piercing,
+.damage-type--slashing {
+  color: #58586f;
+}
+
+.damage-type--acid {
+  color: #5d5d1d;
+}
+
+.damage-type--cold {
+  color: #0e627c;
+}
+
+.damage-type--fire {
+  color: #8b4713;
+}
+
+.damage-type--force {
+  color: #a52c42;
+}
+
+.damage-type--lightning {
+  color: #1a52c1;
+}
+
+.damage-type--necrotic {
+  color: #2c6615;
+}
+
+.damage-type--poison {
+  color: #4d6114;
+}
+
+.damage-type--psychic {
+  color: #82457a;
+}
+
+.damage-type--radiant {
+  color: #6a5820;
+}
+
+.damage-type--thunder {
+  color: #8127c2;
+}
+
+.damage-type--healing {
+  color: #1a6560;
+}
+
+.spell-snippet {
+  display: block;
+  flex-basis: 100%;
+  margin: 0.15rem 0 0.2rem var(--text-start);
+  color: #67492d;
+  font-size: 0.85em;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Once open, the full description is there. */
+.spell[open] .spell-snippet {
+  display: none;
+}
+
+.spell-index mark {
+  padding: 0 0.1em;
+  background: #d9b46a80;
+  color: inherit;
+}
+
+.spell-details {
+  margin: 0 0 1rem calc(var(--text-start) - 0.8rem - 2px);
+  padding-left: 0.8rem;
+  border-left: 2px solid #98734240;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+.spell-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.spell-tags li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid #98734280;
+  background: #98734226;
+  color: #67492d;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+.spell-stats {
+  margin: 0 0 0.5rem;
+}
+
+.spell-stats div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+}
+
+.spell-stats dt {
+  color: #764726;
+}
+
+.spell-stats dt::after {
+  content: " :";
+}
+
+.spell-stats dd {
+  margin: 0;
+}
+
+.save-icon {
+  margin-right: 0.2rem;
+  color: #79552f;
+  font-size: 0.85em;
+}
+
+.spell-description {
+  margin: 0 0 0.4rem;
+}
+
+.spell-wiki {
+  color: #79552f;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+.spell-wiki:hover,
+.spell-wiki:focus-visible {
+  text-decoration: underline;
+}
+
+.spell-empty {
+  font-style: italic;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .spell {
+    --icon: 2.25rem;
+    --gap: 0.5rem;
+  }
+
+  /* Narrow screens: the details take the full width under the chevron. */
+  .spell-details {
+    margin-left: 0.2rem;
+    padding-left: 0.7rem;
+  }
+}

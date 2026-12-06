@@ -1,0 +1,62 @@
+---
+// "1d10 [icon] Feu": the dice, then the type's icon and name in its color,
+// like in the kbj-la-meujie-v2 combat tracker.
+interface Props {
+  // "2d6", "1d8+spellmod", or "weapon" for the weapon's damage.
+  dice: string;
+  type?: string;
+}
+
+const { dice, type } = Astro.props;
+
+const TYPES: Record<string, { label: string; icon: string }> = {
+  bludgeoning: { label: "Contondant", icon: "7/7d/Bludgeoning_Damage_Icon.png" },
+  piercing: { label: "Perforant", icon: "0/0b/Piercing_Damage_Icon.png" },
+  slashing: { label: "Tranchant", icon: "f/f0/Slashing_Damage_Icon.png" },
+  acid: { label: "Acide", icon: "5/5f/Acid_Damage_Icon.png" },
+  cold: { label: "Froid", icon: "0/05/Cold_Damage_Icon.png" },
+  fire: { label: "Feu", icon: "8/84/Fire_Damage_Icon.png" },
+  force: { label: "Force", icon: "d/d1/Force_Damage_Icon.png" },
+  lightning: { label: "Foudre", icon: "3/31/Lightning_Damage_Icon.png" },
+  necrotic: { label: "Nécrotique", icon: "3/39/Necrotic_Damage_Icon.png" },
+  poison: { label: "Poison", icon: "5/55/Poison_Damage_Icon.png" },
+  psychic: { label: "Psychique", icon: "0/04/Psychic_Damage_Icon.png" },
+  radiant: { label: "Radiant", icon: "7/78/Radiant_Damage_Icon.png" },
+  thunder: { label: "Tonnerre", icon: "8/87/Thunder_Damage_Icon.png" },
+  healing: { label: "Soins", icon: "a/ac/Healing_Icon.png" },
+};
+
+// "1d8+spellmod" -> "1d8 + mod. d'incantation", "D8Cantrip" -> "1d8".
+function formatDice(dice: string): string {
+  if (dice === "weapon") return "Dégâts de l'arme";
+  return dice
+    .replace(/^D(\d+)Cantrip$/i, "1d$1")
+    .replace(/spell(casting)?mod(ifier)?/i, "mod. d'incantation")
+    .replace(/\+/g, " + ");
+}
+
+const known = type ? TYPES[type] : undefined;
+---
+<span class="damage">
+  {formatDice(dice)}
+  {
+    type && (
+      <>
+        {/* Read as "1d10 Feu"; on screen, the gap separates them */}{" "}
+        {known && (
+          <img
+            class="damage-icon"
+            src={`https://bg3.wiki/w/images/${known.icon}`}
+            alt=""
+            width="16"
+            height="16"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        )}
+        <span class:list={["damage-type", `damage-type--${type}`]}>{known?.label ?? type}</span>
+      </>
+    )
+  }
+</span>
